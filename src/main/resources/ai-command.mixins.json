@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "com.realikun.aicommand.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+	],
+	"client": [
+		"ChatLengthMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

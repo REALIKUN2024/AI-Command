@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "ai-command",
+	"version": "${version}",
+	"name": "AI指令",
+	"description": "在聊天框输入 /ai <文本> 让 AI 生成并执行 Minecraft 指令。支持多种AI后端：本地规则引擎、Claude、OpenAI、DeepSeek、通义千问、智谱GLM、月之暗面、Ollama、自定义API。",
+	"authors": [
+		"REALIKUN2024"
+	],
+	"contact": {
+		"homepage": "https://github.com/REALIKUN2024"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/ai-command/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.realikun.aicommand.AICommandMod"
+		],
+		"client": [
+			"com.realikun.aicommand.AICommandModClient"
+		],
+		"modmenu": [
+			"com.realikun.aicommand.config.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"ai-command.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.18.5",
+		"minecraft": "~26.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}
