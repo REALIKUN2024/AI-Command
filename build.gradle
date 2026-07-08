@@ -11,12 +11,6 @@ repositories {
 	maven { url "https://maven.terraformersmc.com/releases/" }
 }
 
-fabricApi {
-	configureDataGeneration {
-		client = true
-	}
-}
-
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
@@ -24,8 +18,8 @@ dependencies {
 	// Fabric API
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	// ModMenu (MC 26.1 适配版)
-	implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
+	// ModMenu — 26.2 可能尚未适配, 暂时移除
+	// implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 processResources {

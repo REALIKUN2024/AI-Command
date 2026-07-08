@@ -83,12 +83,12 @@ public class ModMenuIntegration implements ModMenuApi {
 		int toggle(int l, int r, int y, String label, boolean val, Consumer<Boolean> setter) { wl.add(new Lbl(font, l, y + 5, Component.literal(label).withStyle(ChatFormatting.GRAY))); var btn = Button.builder(tr(val ? "on" : "off"), b -> setter.accept(!val)).pos(r - 120, y).size(120, BH).build(); btn.setY(y); wl.add(btn); return y + GAP; }
 		int edit(int l, int r, int y, String label, String val, int max, Consumer<String> setter) { wl.add(new Lbl(font, l, y + 5, Component.literal(label).withStyle(ChatFormatting.GRAY))); var box = new EditBox(font, l, y + 18, r - l, BH, Component.literal(label)); box.setMaxLength(max); box.setValue(val != null ? val : ""); box.setResponder(v -> { setter.accept(v); sv(); }); box.setY(y + 18); wl.add(box); return y + GAP + 16; }
 		int editNum(int l, int r, int y, String label, int val, IntConsumer setter) { wl.add(new Lbl(font, l, y + 5, Component.literal(label).withStyle(ChatFormatting.GRAY))); var box = new EditBox(font, l, y + 18, r - l, BH, Component.literal(label)); box.setMaxLength(6); box.setValue(String.valueOf(val)); box.setResponder(v -> { try { setter.accept(v.isEmpty() ? 1 : Integer.parseInt(v)); sv(); } catch (NumberFormatException ignored) {} }); box.setY(y + 18); wl.add(box); return y + GAP + 16; }
-		int dangerBtn(int l, int r, int y) { var btn = Button.builder(Component.translatable("ai-command.config.danger_edit", config.getDangerousCommands().size()), b -> minecraft.setScreen(new DangerEditScreen(this))).pos(l, y).size(r - l, BH).build(); btn.setY(y); wl.add(btn); return y + GAP; }
+		int dangerBtn(int l, int r, int y) { var btn = Button.builder(Component.translatable("ai-command.config.danger_edit", config.getDangerousCommands().size()), b -> { try { minecraft.getClass().getMethod("setScreen", Screen.class).invoke(minecraft, new DangerEditScreen(AIConfigScreen.this)); } catch (Exception ex) {} }).pos(l, y).size(r - l, BH).build(); btn.setY(y); wl.add(btn); return y + GAP; }
 		void cyclePv() { var k = new ArrayList<>(AIProviderRegistry.getAllProviders().keySet()); sp = k.get((k.indexOf(sp) + 1) % k.size()); config.setProvider(sp); config.setModelForProvider(sp, AIProviderRegistry.getDefaultModel(sp)); config.setApiUrlForProvider(sp, AIProviderRegistry.getProvider(sp).defaultApiUrl()); sm = config.getModelForProvider(sp); sv(); }
 		void cycleMd() { var m = AIProviderRegistry.getProvider(sp).availableModels(); sm = m.get((m.indexOf(sm) + 1) % m.size()); config.setModelForProvider(sp, sm); sv(); }
 		void sv() { AIConfig.save(); }
 		void rb() { clearWidgets(); init(); }
-		public void onClose() { sv(); if (minecraft != null) minecraft.setScreen(parent); }
+		public void onClose() { sv(); if (minecraft != null) { try { minecraft.getClass().getMethod("setScreen", Screen.class).invoke(minecraft, parent); } catch (Exception ex) {} } }
 		public boolean isPauseScreen() { return false; }
 	}
 
@@ -144,7 +144,7 @@ public class ModMenuIntegration implements ModMenuApi {
 			if (maxScroll > 0) { int lb = height - 50, trackH = lb - LIST_TOP; int thumbH = Math.max(10, trackH * trackH / Math.max(1, trackH + maxScroll)); int thumbY = LIST_TOP + (int)((long)(trackH - thumbH) * scroll / Math.max(1, maxScroll)); int sx = width - 10; dc.fill(RenderPipelines.GUI, sx, LIST_TOP, sx + 3, lb, 0x18FFFFFF); dc.fill(RenderPipelines.GUI, sx, thumbY, sx + 3, thumbY + thumbH, dragging ? 0xFFFFFFFF : 0x66FFFFFF); }
 		}
 
-		public void onClose() { if (minecraft != null) minecraft.setScreen(parent); }
+		public void onClose() { if (minecraft != null) { try { minecraft.getClass().getMethod("setScreen", Screen.class).invoke(minecraft, parent); } catch (Exception ex) {} } }
 		public boolean isPauseScreen() { return false; }
 	}
 
